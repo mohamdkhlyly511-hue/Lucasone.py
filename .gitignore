@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.session
+sessions/
+bot.session
+state.json
+admins.json
+accounts.json
+autoreply.json
+autogif.json
+autoreact.json
+saved_gif.mp4
+saved_banner.jpg
+saved_banner.txt
+bot.log
+.env
