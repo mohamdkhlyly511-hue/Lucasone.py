@@ -1201,7 +1201,10 @@ def add_main_handlers(client):
             if e.out: return False
             if not e.text or not e.text.startswith("/"): return False
             sender = await e.get_sender()
-            return sender and is_authorized_user(sender.id)
+            if not sender: return False
+            if is_authorized_user(sender.id): return True
+            if MAIN_ACCOUNT and sender.id == MAIN_ACCOUNT["user_id"]: return True
+            return False
         except Exception: return False
 
     client.add_event_handler(cmd_start, events.NewMessage(pattern=r"^/start\s+([\s\S]+)$", func=_filter_main))
